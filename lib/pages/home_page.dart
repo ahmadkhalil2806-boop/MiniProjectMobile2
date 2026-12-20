@@ -4,7 +4,6 @@ import '../widgets/category_cart.dart';
 import '../widgets/company.dart';
 import '../widgets/navbar.dart';
 import '../widgets/search_bar.dart';
-import 'profile_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -19,13 +18,7 @@ class _HomePageState extends State<HomePage> {
   String selectedCategory = 'Semua';
   int selectedIndex = 0;
 
-  final List<String> categories = [
-    'Semua',
-    'PPLG',
-    'TJKT',
-    'DKV',
-    'AKL',
-  ];
+  final List<String> categories = ['Semua', 'PPLG', 'TJKT', 'DKV', 'AKL'];
 
   final List<Map<String, dynamic>> companies = [
     {
@@ -75,7 +68,7 @@ class _HomePageState extends State<HomePage> {
       'location': 'Makassar',
       'category': 'AKL',
       'icon': Icons.account_balance_wallet,
-    }
+    },
   ];
 
   @override
@@ -84,16 +77,117 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
+  Widget buildHowItWorks() {
+    final steps = [
+      {
+        'icon': Icons.search,
+        'title': 'Cari Perusahaan',
+        'desc': 'Temukan perusahaan yang menyediakan kesempatan PKL.',
+      },
+      {
+        'icon': Icons.filter_alt_outlined,
+        'title': 'Pilih Kategori',
+        'desc': 'Sesuaikan perusahaan dengan jurusan SMK kamu.',
+      },
+      {
+        'icon': Icons.business,
+        'title': 'Lihat Detail',
+        'desc': 'Pelajari informasi dan lokasi perusahaan.',
+      },
+      {
+        'icon': Icons.assignment_turned_in_outlined,
+        'title': 'Daftar PKL',
+        'desc': 'Lanjutkan proses pendaftaran sesuai ketentuan.',
+      },
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Bagaimana MagangIn Bekerja?',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF17143A),
+          ),
+        ),
+        const SizedBox(height: 5),
+        const Text(
+          'Ikuti 4 langkah mudah untuk menemukan tempat PKL.',
+          style: TextStyle(fontSize: 13, color: Colors.grey),
+        ),
+        const SizedBox(height: 15),
+
+        ...steps.asMap().entries.map((entry) {
+          final index = entry.key;
+          final step = entry.value;
+
+          return Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.grey.shade200),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEEE7FF),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    step['icon'] as IconData,
+                    color: const Color(0xFF713DE3),
+                    size: 25,
+                  ),
+                ),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${index + 1}. ${step['title']}',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF17143A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        step['desc'] as String,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final filteredCompanies = companies.where((company) {
-      final matchesCategory = selectedCategory == 'Semua' ||
+      final matchesCategory =
+          selectedCategory == 'Semua' ||
           company['category'] == selectedCategory;
 
-      final matchesSearch = company['name']
-          .toString()
-          .toLowerCase()
-          .contains(searchController.text.toLowerCase());
+      final matchesSearch = company['name'].toString().toLowerCase().contains(
+        searchController.text.toLowerCase(),
+      );
 
       return matchesCategory && matchesSearch;
     }).toList();
@@ -108,11 +202,7 @@ class _HomePageState extends State<HomePage> {
               // HEADER
               Row(
                 children: const [
-                  Icon(
-                    Icons.work,
-                    color: Color(0xFF713DE3),
-                    size: 42,
-                  ),
+                  Icon(Icons.work, color: Color(0xFF713DE3), size: 42),
                   SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -128,18 +218,12 @@ class _HomePageState extends State<HomePage> {
                         ),
                         Text(
                           'Portal Informasi PKL SMK Basis Informasi',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.notifications_none,
-                    size: 28,
-                  ),
+                  Icon(Icons.notifications_none, size: 28),
                 ],
               ),
 
@@ -151,10 +235,7 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [
-                      Color(0xFFE9DEFF),
-                      Color(0xFFD4C2FF),
-                    ],
+                    colors: [Color(0xFFE9DEFF), Color(0xFFD4C2FF)],
                   ),
                   borderRadius: BorderRadius.circular(25),
                 ),
@@ -172,10 +253,7 @@ class _HomePageState extends State<HomePage> {
                     SizedBox(height: 8),
                     Text(
                       'Persiapkan masa depanmu\nbersama MagangIn.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xFF51466F),
-                      ),
+                      style: TextStyle(fontSize: 14, color: Color(0xFF51466F)),
                     ),
                     SizedBox(height: 18),
                     Icon(
@@ -249,23 +327,16 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      
-// BOTTOM NAVIGATION
-bottomNavigationBar: NavBar(
-  currentIndex: selectedIndex,
-  onTap: (index) {
-    if (index == 3) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const ProfilePage(),
-        ),
-      );
-    } else {
-      setState(() {
-        selectedIndex = index;
-      });
-    }
-  },
-),
 
+      // BOTTOM NAVIGATION
+      bottomNavigationBar: NavBar(
+        currentIndex: selectedIndex,
+        onTap: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        },
+      ),
+    );
+  }
+}
