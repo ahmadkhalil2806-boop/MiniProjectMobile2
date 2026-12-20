@@ -14,26 +14,29 @@ class NavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       currentIndex: currentIndex,
-      selectedItemColor: const Color(0xFF713DE3),
-      unselectedItemColor: Colors.grey,
+      onTap: onTap,
       type: BottomNavigationBarType.fixed,
       backgroundColor: Colors.white,
-      onTap: onTap,
+      selectedItemColor: const Color(0xFF713DE3),
+      unselectedItemColor: Colors.grey,
       items: const [
         BottomNavigationBarItem(
-          icon: Icon(Icons.home),
+          icon: Icon(Icons.home_outlined),
+          activeIcon: Icon(Icons.home),
           label: 'Beranda',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.search),
-          label: 'Cari',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.favorite),
+          icon: Icon(Icons.favorite_border),
+          activeIcon: Icon(Icons.favorite),
           label: 'Favorit',
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.person),
+          icon: Icon(Icons.history),
+          label: 'Riwayat',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.person_outline),
+          activeIcon: Icon(Icons.person),
           label: 'Profil',
         ),
       ],
