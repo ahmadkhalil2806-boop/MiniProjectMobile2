@@ -249,16 +249,23 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
+      
+// BOTTOM NAVIGATION
+bottomNavigationBar: NavBar(
+  currentIndex: selectedIndex,
+  onTap: (index) {
+    if (index == 3) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const ProfilePage(),
+        ),
+      );
+    } else {
+      setState(() {
+        selectedIndex = index;
+      });
+    }
+  },
+),
 
-      // BOTTOM NAVIGATION
-      bottomNavigationBar: NavBar(
-        currentIndex: selectedIndex,
-        onTap: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
-      ),
-    );
-  }
-}
