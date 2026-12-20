@@ -4,6 +4,7 @@ import '../widgets/category_cart.dart';
 import '../widgets/company.dart';
 import '../widgets/navbar.dart';
 import '../widgets/search_bar.dart';
+import 'profile_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
