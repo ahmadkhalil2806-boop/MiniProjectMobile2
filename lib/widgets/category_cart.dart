@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class CategoryCard extends StatelessWidget {
+class CategoryCart extends StatelessWidget {
   final List<String> categories;
   final String selectedCategory;
-  final Function(String) onSelected;
+  final ValueChanged<String> onSelected;
 
-  const CategoryCard({
+  const CategoryCart({
     super.key,
     required this.categories,
     required this.selectedCategory,
@@ -28,9 +28,7 @@ class CategoryCard extends StatelessWidget {
               selectedColor: const Color(0xFF713DE3),
               backgroundColor: const Color(0xFFECE5FF),
               labelStyle: TextStyle(
-                color: isSelected
-                    ? Colors.white
-                    : const Color(0xFF17143A),
+                color: isSelected ? Colors.white : const Color(0xFF17143A),
                 fontWeight: FontWeight.w600,
               ),
               onSelected: (_) => onSelected(category),
