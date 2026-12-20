@@ -1,4 +1,4 @@
-
+import 'package:flutter/material.dart';
 // HALAMAN FAVORIT
 Widget favoritePage() {
   return Column(
