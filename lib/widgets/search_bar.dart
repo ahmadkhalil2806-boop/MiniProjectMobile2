@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Nama class sengaja bukan `SearchBar` agar tidak bentrok
-/// dengan widget `SearchBar` bawaan Flutter (Material 3).
 class CustomSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
